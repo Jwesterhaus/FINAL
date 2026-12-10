@@ -1,0 +1,1373 @@
+
+/* HomeLab Central - Main Stylesheet */
+
+:root {
+    --background: #080d0b;
+    --surface: #101a16;
+    --panel: #0b1410;
+    --white: #e0e8e2;
+    --muted: #9aaba0;
+    --blue: #18b6a4;
+    --teal: #39ff14;
+    --orange: #ffb000;
+    --border: #294438;
+    --green: #39ff14;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: "Courier New", monospace;
+    background-color: var(--background);
+    background-image:
+        linear-gradient(rgba(57, 255, 20, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.025) 1px, transparent 1px);
+    background-size: 35px 35px;
+    color: var(--white);
+    line-height: 1.7;
+}
+
+body {
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.00) 0px,
+        rgba(0, 0, 0, 0.00) 3px,
+        rgba(0, 0, 0, 0.10) 4px
+    );
+
+    opacity: 0.35;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #0b1410;
+    border-bottom: 2px solid var(--teal);
+}
+
+.logo {
+    font-family: "Courier New", monospace;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo a {
+    color: var(--teal);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo,
+.logo:link,
+.logo:visited,
+.logo:hover,
+.logo:active {
+    color: var(--teal);
+    text-decoration: none;
+}
+
+.logo a:hover {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--teal);
+}
+
+.nav-links a.active::before {
+    content: "[ ";
+    color: var(--orange);
+}
+
+.nav-links a.active::after {
+    content: " ]";
+    color: var(--orange);
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Courier New", monospace;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: var(--teal);
+    text-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
+}
+
+.subtitle {
+    color: var(--orange);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1,
+.lab-content h2,
+.explore-heading h2,
+.exploer-heading h2,
+.benefits-heading h2 {
+    text-shadow:
+        0 0 4px rgba(57, 255, 20, 0.35),
+        0 0 12px rgba(57, 255, 20, 0.12);
+}
+
+.subtitle {
+    text-shadow: 0 0 6px rgba(255, 176, 0, 0.25);
+}
+
+.btn {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 3px;
+    padding: 13px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--teal);
+    color: var(--background);
+    box-shadow: 0 0 14px rgba(57, 255, 20, 0.25);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 6%;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1::after {
+    content: "_";
+    color: var(--teal);
+    margin-left: 5px;
+    animation: terminalBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes terminalBlink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.hero-content > p:not(.subtitle) {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+
+
+.hero-video {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    z-index: 2;
+}
+
+.hero-video a {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 16px;
+
+    color: var(--teal);
+    background: var(--panel);
+    border: 1px solid var(--teal);
+    border-radius: 4px;
+
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    text-decoration: none;
+
+    box-shadow: 0 0 6px rgba(57, 255, 20, 0.12);
+    transition: all 0.3s ease;
+}
+
+.hero-video a:hover {
+    color: var(--background);
+    background: var(--teal);
+    box-shadow:
+        0 0 8px rgba(57, 255, 20, 0.35),
+        0 0 18px rgba(57, 255, 20, 0.15);
+}
+
+.hero-video a:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+}
+
+.hero-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+/* About Lab Section */
+.about-lab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 85px 8%;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.lab-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    box-shadow:
+    0 0 8px rgba(57, 255, 20, 0.15),
+    0 0 18px rgba(57, 255, 20, 0.06);
+}
+
+
+
+.lab-image img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.08);
+}
+
+.lab-content {
+    max-width: 600px;
+}
+
+.lab-content h2 {
+    color: var(--teal);
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 20px;
+}
+
+.lab-content > p:not(.subtitle) {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.lab-benefits {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.lab-benefits li {
+    color: var(--white);
+    margin-bottom: 12px;
+    padding-left: 28px;
+    position: relative;
+}
+
+.lab-benefits li::before {
+    content: ">";
+    color: var(--teal);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+
+/* Explore Section */
+
+.explore-section {
+    padding: 85px 8%;
+    background-color: var(--background);
+}
+
+.explore-heading,
+.exploer-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.explore-heading h2,
+.exploer-heading h2 {
+    color: var(--teal);
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.explore-heading > p:not(.subtitle),
+.exploer-heading > p:not(.subtitle) {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.explore-card {
+    min-width: 0;
+    overflow: hidden;
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.explore-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--teal);
+    box-shadow:
+    0 0 8px rgba(57, 255, 20, 0.18),
+    0 0 20px rgba(57, 255, 20, 0.08);
+}
+
+.card-image {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.explore-card .card-content {
+    padding: 25px;
+}
+
+.card-label,
+.car-label {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.explore-card h3 {
+    color: var(--teal);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.explore-card p:not(.card-label):not(.car-label) {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.card-link {
+    display: inline-block;
+    color: var(--teal);
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.card-link::after {
+    content: " >";
+    color: var(--orange);
+}
+
+.card-link:hover {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
+.card-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 5px;
+}
+
+.pws-service-card {
+    background: #071a33;
+    border: 2px solid #3979bd;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(40, 110, 190, 0.18);
+}
+
+.pws-service-card:hover {
+    border-color: #75baff;
+    box-shadow:
+        0 0 8px rgba(80, 160, 255, 0.35),
+        0 0 22px rgba(80, 160, 255, 0.15);
+}
+
+.pws-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    background: linear-gradient(
+        to bottom,
+        #3b78b8,
+        #174477
+    );
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 2px solid #83b9ed;
+}
+
+.pws-prompt {
+    color: #ffffff;
+}
+
+.pws-controls {
+    margin-left: auto;
+    color: #dceaff;
+    letter-spacing: 5px;
+}
+
+.pws-service-card .card-content {
+    background: #071a33;
+    padding: 25px;
+    color: #e5edf7;
+}
+
+.pws-service-card .card-content::before {
+    content: "PS C:\\HomeLab>";
+    display: block;
+    color: #80c4ff;
+    font-weight: bold;
+    margin-bottom: 18px;
+    text-shadow: 0 0 6px rgba(80, 160, 255, 0.4);
+}
+
+.pws-service-card .card-label,
+.pws-service-card .car-label {
+    color: #75baff;
+}
+
+.pws-service-card h3 {
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(100, 170, 255, 0.35);
+}
+
+.pws-service-card .card-content p:not(.card-label):not(.car-label) {
+    color: #c4d4e8;
+}
+
+.pws-service-card .card-link {
+    color: #80c4ff;
+}
+
+.pws-service-card .card-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #4da3ff;
+}
+
+.lnx-project-card {
+    background-color: #0b1118;
+    border: 1px solid #263b45;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+
+.lnx-project-card:hover {
+    border-color: var(--teal);
+}
+
+.lnx-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: #20252b;
+    border-bottom: 1px solid #263b45;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.lnx-icon {
+    color: var(--teal);
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.lnx-menu {
+    color: var(--teal);
+    font-size: 17px;
+    margin-left: auto;
+}
+
+.lnx-project-card .card-content {
+    background-color: #0b1118;
+}
+
+.lnx-project-card .card-label {
+    color: var(--teal);
+}
+
+.lnx-project-card h3 {
+    color: #27c93f;
+}
+
+.lnx-project-card .card-content p:not(.card-label) {
+    color: #bdc9d5;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+}
+
+.lnx-project-card .card-link {
+    color: var(--teal);
+}
+
+/*bENIFITS SECTION */
+
+.benefits-section {
+    padding: 85px 8%;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.benefits-heading {
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.benefits-heading h2 {
+    color: var(--teal);
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.benefits-heading > p:not(.subtitle) {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.benefit-card {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 30px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--teal);
+    box-shadow:
+    0 0 8px rgba(57, 255, 20, 0.18),
+    0 0 20px rgba(57, 255, 20, 0.08);
+}
+
+.benefit-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #14271b;
+    border: 1px solid var(--teal);
+    border-radius: 3px;
+    color: var(--teal);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+    color: var(--teal);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #080d12;
+    color: #9aa9b5;
+    border-top: 1px solid #263b45;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+}
+
+footer::before {
+    content: "root@homelab:~$ ";
+    color: var(--teal);
+    font-weight: bold;
+}
+
+/* Project page */
+
+.projects-hero {
+    text-align: center;
+}
+
+.projects-list-section {
+    padding: 85px 8%;
+    background: #0b1118;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+
+.projects-list-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.projects-list-heading h2 {
+    color: #27c93f;
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(39, 201, 63, 0.2);
+}
+
+.projects-list-heading p {
+    color: #bdc9d5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.projects-list-heading .subtitle {
+    color: var(--teal);
+}
+
+.project-list {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.project-item {
+    background: #0b1118;
+    border: 1px solid #263b45;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.project-item:hover,
+.project-item[open] {
+    border-color: var(--teal);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.10);
+}
+
+.project-item summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+    background: #20252b;
+}
+
+.project-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-item summary::before {
+    content: "▣";
+    color: var(--teal);
+    font-size: 19px;
+    margin-right: 2px;
+    flex-shrink: 0;
+}
+
+.project-number {
+    color: var(--teal);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.project-title {
+    color: #e0e8e2;
+    font-size: 16px;
+    flex: 1;
+}
+
+.project-arrow {
+    color: #dce3eb;
+    font-size: 18px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #343b44;
+    margin-left: auto;
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.project-item summary:hover .project-arrow {
+    background: #46515d;
+}
+
+.project-item[open] .project-arrow {
+    transform: rotate(45deg);
+}
+
+.project-details {
+    padding: 28px 30px 32px;
+    background: #0b1118;
+    border-top: 1px solid #263b45;
+    position: relative;
+}
+
+.project-details::before {
+    content: "root@homelab:~$ ./project-info";
+    display: block;
+    color: var(--teal);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.project-details h3 {
+    color: #27c93f;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.project-details h4 {
+    color: var(--teal);
+    font-size: 16px;
+    margin: 22px 0 12px;
+}
+
+.project-details p,
+.project-details li {
+    color: #bdc9d5;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+}
+
+.project-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.project-details li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+}
+
+.project-details li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: bold;
+}
+
+.project-item summary:hover {
+    background: #202f3c;
+}
+
+.project-item summary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: -3px;
+}
+
+.projects-cta {
+    padding: 85px 8%;
+    text-align: center;
+    background: #080d12;
+    border-top: 1px solid #263b45;
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+
+.projects-cta h2 {
+    color: #27c93f;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px rgba(39, 201, 63, 0.2);
+}
+
+.projects-cta > p:not(.subtitle) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #bdc9d5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.projects-cta .subtitle {
+    color: var(--teal);
+}
+
+/* LINUX-STYLE CTA BUTTON */
+.projects-cta .btn {
+    background: #14271b;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 4px;
+    font-family: "Ubuntu Mono", monospace;
+    transition: all 0.3s ease;
+}
+
+.projects-cta .btn:hover {
+    background: #1b3825;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
+}
+
+.logo a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.logo a:hover {
+    color: var(--teal);
+}
+
+
+
+/* Services Page */
+.services-hero {
+    padding: 85px 8%;
+    text-align: center;
+    background: #071a33;
+    border-bottom: 2px solid #3979bd;
+    font-family: Consolas, "Courier New", monospace;
+    position: relative;
+}
+
+.services-hero h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    margin-bottom: 18px;
+    color: #ffffff;
+    text-shadow:
+        0 0 5px rgba(100, 170, 255, 0.5),
+        0 0 16px rgba(40, 110, 190, 0.25);
+}
+
+.services-hero > p:not(.subtitle) {
+    max-width: 750px;
+    margin: 0 auto 28px;
+    color: #c4d4e8;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.services-hero .subtitle {
+    color: #80c4ff;
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 3px;
+}
+
+.services-hero .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background: linear-gradient(
+        to bottom,
+        #3b78b8,
+        #174477
+    );
+    color: #ffffff;
+    border: 1px solid #83b9ed;
+    border-radius: 3px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 0 8px rgba(80, 160, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.services-hero .btn:hover {
+    background: #397fbd;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(80, 160, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.services-hero .btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.services-list-section {
+    padding: 85px 8%;
+    background: #0b1422;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.services-list-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.services-list-heading h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(80, 160, 255, 0.3);
+}
+
+.services-list-heading > p:not(.subtitle) {
+    color: #c4d4e8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.services-list-heading .subtitle {
+    color: #80c4ff;
+}
+
+.service-item {
+    background: #071a33;
+    border: 2px solid #3979bd;
+    border-radius: 4px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    font-family: Consolas, "Courier New", monospace;
+    box-shadow: 0 0 12px rgba(40, 110, 190, 0.12);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.service-item:hover,
+.service-item[open] {
+    border-color: #75baff;
+    box-shadow:
+        0 0 8px rgba(80, 160, 255, 0.30),
+        0 0 20px rgba(80, 160, 255, 0.12);
+}
+
+.service-item summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+    background: linear-gradient(
+        to bottom,
+        #3b78b8,
+        #174477
+    );
+    border-bottom: 2px solid #83b9ed;
+}
+
+.service-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.service-item summary::before {
+    content: "PS";
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+    padding: 4px 7px;
+    background: #0b2b50;
+    border: 1px solid #83b9ed;
+    border-radius: 3px;
+}
+
+.service-number {
+    color: #b9dcff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.service-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    flex: 1;
+}
+
+.service-arrow {
+    color: #ffffff;
+    font-size: 19px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    background-color: #245b91;
+    margin-left: auto;
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.service-item summary:hover .service-arrow {
+    background-color: #397fbd;
+}
+
+.service-item[open] .service-arrow {
+    transform: rotate(45deg);
+}
+
+.service-details {
+    padding: 28px 30px 32px;
+    background: #071a33;
+    border-top: 1px solid #3979bd;
+    position: relative;
+}
+
+.service-details::before {
+    content: "PS C:\\HomeLab\\Services>";
+    display: block;
+    color: #80c4ff;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    text-shadow: 0 0 6px rgba(80, 160, 255, 0.4);
+}
+
+.service-details > p:first-of-type {
+    color: #d7e8fa;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.service-details > p:first-of-type strong {
+    color: #80c4ff;
+    font-weight: bold;
+}
+
+.service-details h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 5px rgba(100, 170, 255, 0.25);
+}
+
+.service-details h4 {
+    color: #80c4ff;
+    font-size: 15px;
+    margin: 25px 0 12px;
+}
+
+.service-details p,
+.service-details li {
+    color: #c4d4e8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.service-details ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.service-details li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 8px;
+}
+
+.service-details li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: #80c4ff;
+    font-weight: bold;
+}
+
+.service-item summary:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+
+.services-cta {
+    padding: 85px 8%;
+    text-align: center;
+    background: #071a33;
+    border-top: 2px solid #3979bd;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.services-cta h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(80, 160, 255, 0.3);
+}
+
+.services-cta > p:not(.subtitle) {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #c4d4e8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.services-cta .subtitle {
+    color: #80c4ff;
+}
+
+.subtitle {
+    color: #80c4ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.services-cta .btn {
+    background: linear-gradient(
+        to bottom,
+        #3b78b8,
+        #174477
+    );
+    color: #ffffff;
+    border: 1px solid #83b9ed;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(80, 160, 255, 0.15);
+    font-family: Consolas, "Courier New", monospace;
+    transition: all 0.3s ease;
+}
+
+.services-cta .btn:hover {
+    background: #397fbd;
+    box-shadow: 0 0 14px rgba(80, 160, 255, 0.4);
+}
+.subtitle {
+    color: var(--teal);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+h1,
+h2 {
+    text-shadow:
+        0 0 4px rgba(57, 255, 20, 0.20),
+        0 0 12px rgba(57, 255, 20, 0.08);
+}
+
+.subtitle {
+    text-shadow:
+        0 0 5px rgba(57, 255, 20, 0.20);
+}
+
+.lnx-project-card:hover {
+    box-shadow:
+        0 0 8px rgba(57, 255, 20, 0.18),
+        0 0 20px rgba(57, 255, 20, 0.08);
+}
+
+.project-item:hover,
+.project-item[open] {
+    box-shadow:
+        0 0 8px rgba(57, 255, 20, 0.18),
+        0 0 20px rgba(57, 255, 20, 0.08);
+}
+
+.project-details::before {
+    text-shadow:
+        0 0 5px rgba(57, 255, 20, 0.4),
+        0 0 12px rgba(57, 255, 20, 0.15);
+}
+
+.benefit-card:hover {
+    box-shadow:
+        0 0 8px rgba(57, 255, 20, 0.18),
+        0 0 20px rgba(57, 255, 20, 0.08);
+}
+
+.card-link:hover,
+.project-details a:hover {
+    text-shadow:
+        0 0 6px rgba(57, 255, 20, 0.4);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 45px 7%;
+        gap: 25px;
+    }
+    
+    .hero-content {
+        margin: 0 auto;
+    }
+
+    .hero-image img {
+        max-width: 400px;
+    }
+
+    .about-lab {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+        gap: 30px;
+    }
+    .lab-content {
+        text-align: center;
+    }
+    .lab-benefits {
+        display: inline-block;
+        text-align: left;
+    }
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+    .explore-card {
+        padding: 30px;
+        min-height: auto;
+    }
+    .card-image {
+        height: 200px;
+    }
+    .card-content {
+        padding: 25px;
+    }
+    .explore-section {
+        padding: 60px 7%;
+    }
+    .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .benefits-section {
+        padding: 60px 7%;
+    }
+    .benefit-card {
+        padding: 25px;
+    }
+    .project-item summary {
+        gap: 10px;
+        padding: 17px 14px;
+    }
+    .project-item summary::before {
+        margin-right: 25px;
+    }
+    .project-title {
+        font-size: 14px;
+    }
+    .project-details {
+        padding: 22px 18px;
+    }
+    .project-details::before {
+        font-size: 12px;
+    }
+        .services-hero {
+        padding: 65px 6%;
+    }
+
+    .services-list-section {
+        padding: 65px 6%;
+    }
+
+    .services-cta {
+        padding: 65px 6%;
+    }
+
+    .service-item summary {
+        gap: 10px;
+        padding: 16px 13px;
+    }
+
+    .service-title {
+        font-size: 14px;
+    }
+
+    .service-details {
+        padding: 22px 18px;
+    }
+
+    .service-details h3 {
+        font-size: 19px;
+    }
+
+}
